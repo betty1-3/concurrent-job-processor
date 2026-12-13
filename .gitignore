@@ -1,0 +1,13 @@
+# Executables
+*.exe
+*.out
+*.test
+
+# IDE
+.vscode/
+
+# Environment variables
+.env
+
+# Logs
+*.log
