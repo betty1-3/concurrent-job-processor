@@ -15,16 +15,13 @@ import (
 )
 
 func main() {
-	// Create the job manager.
+
 	manager := job.NewManager(100)
 
-	// Create a worker pool with 3 workers.
 	pool := worker.NewPool(manager, 3)
 
-	// Start the workers.
 	pool.Start()
 
-	// Setup REST APIs.
 	handler := api.NewHandler(manager)
 	mux := http.NewServeMux()
 	handler.RegisterRoutes(mux)
@@ -36,7 +33,6 @@ func main() {
 		WriteTimeout: 10 * time.Second,
 	}
 
-	// Listen for shutdown signals.
 	ctx, stop := signal.NotifyContext(
 		context.Background(),
 		os.Interrupt,
@@ -44,7 +40,6 @@ func main() {
 	)
 	defer stop()
 
-	// Start HTTP server.
 	serverErrors := make(chan error, 1)
 
 	go func() {
@@ -62,7 +57,6 @@ func main() {
 		}
 	}
 
-	// Stop accepting requests and finish active HTTP handlers.
 	shutdownCtx, cancel := context.WithTimeout(
 		context.Background(),
 		10*time.Second,
@@ -74,10 +68,8 @@ func main() {
 		server.Close()
 	}
 
-	// Close job queue so workers finish queued jobs and exit.
 	manager.Close()
 
-	// Wait for all workers.
 	pool.Wait()
 
 	log.Println("Application shut down successfully")

@@ -15,7 +15,6 @@ func NewHandler(manager *job.Manager) *Handler {
 	return &Handler{manager: manager}
 }
 
-// POST /jobs
 func (h *Handler) SubmitJob(w http.ResponseWriter, r *http.Request) {
 	var request struct {
 		Type       string `json:"type"`
@@ -49,7 +48,6 @@ func (h *Handler) SubmitJob(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(newJob)
 }
 
-// GET /jobs/{id}
 func (h *Handler) GetJob(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 
@@ -64,7 +62,6 @@ func (h *Handler) GetJob(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(j)
 }
 
-// GET /jobs
 func (h *Handler) GetAllJobs(w http.ResponseWriter, r *http.Request) {
 	jobs := h.manager.GetAll()
 
@@ -72,7 +69,6 @@ func (h *Handler) GetAllJobs(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(jobs)
 }
 
-// Register all API routes.
 func (h *Handler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /jobs", h.SubmitJob)
 	mux.HandleFunc("GET /jobs/{id}", h.GetJob)

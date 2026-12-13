@@ -20,7 +20,6 @@ func NewManager(queueSize int) *Manager {
 	}
 }
 
-// Submit creates a new job and puts it in the queue.
 func (m *Manager) Submit(jobType, payload string, maxRetries int) (Job, error) {
 	if jobType == "" || payload == "" {
 		return Job{}, errors.New("job type and payload are required")
@@ -54,7 +53,6 @@ func (m *Manager) Submit(jobType, payload string, maxRetries int) (Job, error) {
 	}
 }
 
-// Get retrieves a job using its ID.
 func (m *Manager) Get(id string) (Job, bool) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
@@ -63,7 +61,6 @@ func (m *Manager) Get(id string) (Job, bool) {
 	return j, exists
 }
 
-// GetAll returns all jobs.
 func (m *Manager) GetAll() []Job {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
@@ -77,7 +74,6 @@ func (m *Manager) GetAll() []Job {
 	return result
 }
 
-// Update changes a job's status safely.
 func (m *Manager) Update(
 	id string,
 	status JobStatus,
@@ -100,12 +96,10 @@ func (m *Manager) Update(
 	m.jobs[id] = j
 }
 
-// Jobs exposes the read-only job queue to workers.
 func (m *Manager) Jobs() <-chan Job {
 	return m.queue
 }
 
-// Close signals workers that no more jobs will arrive.
 func (m *Manager) Close() {
 	close(m.queue)
 }
